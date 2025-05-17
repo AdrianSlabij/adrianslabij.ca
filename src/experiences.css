@@ -1,0 +1,332 @@
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    overflow-y: auto;
+  }
+  
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url("/images/truestatic.jpg") center center / cover no-repeat;
+    z-index: -1;
+  }
+
+.projects-container {
+    max-width: 900px;
+    margin: 60px auto;
+    padding: 20px;
+    font-family: Arial, sans-serif;
+    color: white;
+    
+  }
+  
+  .projects-container h1 {
+    text-align: center;
+    margin-bottom: 40px;
+    font-size: 2.5rem;
+    color: #0f0;
+  }
+  
+  .project-card {
+    background-color: #111;
+    border-left: 5px solid #0f0;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 0 20px rgba(0, 255, 0, 0.4);
+    cursor: pointer;
+  }
+  .project-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 30px rgba(0, 255, 0, 0.5);
+  }
+  
+  .project-header h2 {
+    margin: 0 0 4px; /* Bottom margin reduced to 4px */
+    font-size: 2rem;
+    color: #0f0;
+  }
+  
+  .project-card h3 {
+    margin: 0; /* Remove default top margin */
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #ccc;
+    
+  }
+  
+  .project-card p {
+    margin: 0.5rem 0 0;
+    line-height: 1.6;
+    
+  }
+
+  
+.project-image {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 2px solid #0f0;
+    box-shadow: 0 0 8px rgba(0, 255, 0, 0.3);
+  }
+  
+  .nav-links {
+    text-align: center; /* Optional */
+    margin-top: 40px;
+  }
+  
+  .back-link {
+    display: block; /* Forces each link onto its own line */
+    margin-bottom: 8px; /* Controls vertical spacing */
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+  }
+  
+  .back-link:hover {
+    text-decoration: underline;
+  }
+  
+  .background{
+    position: relative;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* Centers content vertically */
+    align-items: center; /* Centers content horizontally */
+    text-align: center;
+    background: url("/images/truestatic.jpg") center center / cover no-repeat; /* Static GIF as background */
+    z-index: 1000;
+ 
+  }
+
+
+  .project-header {
+    position: relative;
+    text-align: center; /* Center the title */
+  }
+
+  .title-card-container {
+    background: linear-gradient(to right, #000000, #111111); /* subtle gradient */
+    border: 2px solid #0f0;
+    border-radius: 12px;
+    padding: 20px 40px;
+    text-align: center;
+    box-shadow:
+      0 0 10px #0f0,
+      0 0 20px #0f0,
+      0 0 40px rgba(0, 255, 0, 0.4);
+  }
+  
+  .title-card {
+    text-align: center;
+    
+  }
+  
+  .title-glow {
+    font-size: 3rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: white;
+   
+  }
+
+ 
+  
+
+
+
+  .video-modal {
+    display: none;
+    position: fixed;
+    z-index: 2000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0, 0, 0, 0.8);
+  }
+  
+  .video-content {
+    position: relative;
+    margin: 5% auto;
+    padding: 0;
+    width: 80%;
+    max-width: 800px;
+    background-color: #111;
+    border-radius: 10px;
+    box-shadow: 0 0 30px rgba(0, 255, 0, 0.4);
+  }
+  
+  .video-content video {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 10px;
+  }
+  
+  .close-button {
+    position: absolute;
+    top: 10px;
+    right: 16px;
+    font-size: 28px;
+    color: #0f0;
+    font-weight: bold;
+    cursor: pointer;
+  }
+
+  .video-description {
+    max-height: 200px;
+    overflow-y: auto;
+    padding: 15px 20px;
+    background-color: rgba(26, 26, 26, 0.85); /* Slight transparency */
+    border-top: 1px solid #0f0;
+    border-radius: 0 0 10px 10px;
+    color: white;
+    font-family: Arial, sans-serif;
+    font-size: 1rem; /* Slightly bigger text */
+    border-radius: 0 0 10px 10px;
+  }
+  
+  .video-description ul {
+    list-style-type: disc;
+    padding-left: 20px;
+    margin: 0;
+  }
+  
+  .video-description li {
+    margin-bottom: 15px; /* More space between bullet points */
+    line-height: 1.6;
+  }
+
+  .text-modal {
+    display: none;
+    position: fixed;
+    z-index: 2000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0, 0, 0, 0.8);
+  }
+  
+  .text-modal-content {
+    position: relative;
+    margin: 10% auto;
+    padding: 20px;
+    width: 80%;
+    max-width: 700px;
+    background-color: rgba(26, 26, 26, 0.95);
+    border-radius: 10px;
+    box-shadow: 0 0 30px rgba(0, 255, 0, 0.4);
+    color: white;
+    font-family: Arial, sans-serif;
+  }
+  
+  .text-description ul {
+    list-style-type: disc;
+    padding-left: 20px;
+  }
+  
+  .text-description li {
+    margin-bottom: 15px;
+    line-height: 1.6;
+  }
+  
+  .text-close-button {
+    position: absolute;
+    top: 10px;
+    right: 16px;
+    font-size: 28px;
+    color: #0f0;
+    font-weight: bold;
+    cursor: pointer;
+  }
+  
+  .project-title-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  
+  .project-title{
+    margin: 0;
+    font-size: 2rem; /* or match your existing h2 size */
+    color: #0f0; /* or inherit from your theme */
+  }
+  
+    
+  .project-subtitle,
+  .project-dates {
+    margin: 0;
+    font-size: 1.25rem; /* or match your existing h2 size */
+
+  }
+
+  .banner-link {
+    display: block;
+    margin-top: 25px;
+    padding: 12px 20px;
+    background-color: #0f0;
+    color: #111;
+    text-align: center;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 8px;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+  }
+  
+  .banner-link:hover {
+    background-color: #0c0;
+    transform: translateY(-2px);
+  }
+
+  .slideshow-container {
+    position: relative;
+    width: 90%; /* Increase width */
+    max-width: 900px; /* Optional: Cap max width if you want */
+    margin: 30px auto;
+    text-align: center;
+  }
+  
+  .slide-image {
+    width: 100%;
+    max-height: 550px; /* Bigger height */
+    object-fit: contain;
+    border-radius: 12px; /* Slightly bigger round corners */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5); /* Add a nice soft shadow */
+  }
+  
+  .slide-buttons {
+    margin-top: 15px;
+  }
+  
+  .prev-slide, .next-slide {
+    background-color: transparent;
+    border: none;
+    font-size: 2.5rem; /* Slightly bigger buttons */
+    cursor: pointer;
+    margin: 0 15px;
+    color: white;
+    text-shadow: 0 0 5px rgba(0,0,0,0.6);
+  }
+  
+  .prev-slide:hover, .next-slide:hover {
+    color: #00ff00;
+  }
+  

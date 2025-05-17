@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Adrian Slabij</title>
+    <link rel="stylesheet" href="/src/style.css" />
+    <link rel="stylesheet" href="/src/experiences.css" />
+  </head>
+  <body>
+
+    <!-- Intro Menu -->
+    <div id="intro-menu">
+      <h1 data-text="AdrianSlabij.com">AdrianSlabij.com</h1>
+      
+      <div class="options">
+        <p class="glitch-text" id="about-button" data-text="Option 1: About Me">About Me</p>
+        <p class="glitch-text" id="experiences-button" data-text="Option 2: Projects">Projects/Experiences</p>
+        <p class="glitch-text" id="contact" data-text="Option 3: Contact">Contact Me</p>
+        <p class="glitch-text clickable-option" id="start-button" data-text="Option 4: Enter">Enter Experience</p>
+      </div>
+      <h2 id="experience-warning" class="warning-text">⚠️WARNING: The experience is best viewed on a computer⚠️</h2>
+    </div>
+  
+ 
+    
+
+  </div>
+
+
+
+
+  <!-- Contact Modal -->
+<div id="contactModal" class="contact-modal">
+  <div class="contact-modal-content">
+    <span class="close-contact">&times;</span>
+    <h2>📩 Contact Me</h2>
+
+    <form id="contact-form">
+      <label for="name"><strong>Your Name</strong></label>
+      <input type="text" id="name" name="name" placeholder="Enter name" required />
+
+      <label for="email"><strong>Your Email</strong></label>
+      <input type="email" id="email" name="email" placeholder="Enter email" required />
+
+      <label for="message"><strong>Your Message</strong></label>
+      <textarea id="message" name="message" placeholder="Enter message" required></textarea>
+
+      <button type="submit" id="send-btn">
+        Send Message <span style="margin-left: 8px;">📨</span>
+      </button>
+    </form>
+  </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+<!-- Contact Modal and Form Logic -->
+<script>
+  // Initialize EmailJS
+  emailjs.init("Hx4taQr2kda9-30yO");
+
+  // Modal Elements
+  const contactTrigger = document.getElementById("contact");
+  const contactModal = document.getElementById("contactModal");
+  const closeContact = document.querySelector(".close-contact");
+
+  // Contact Form Element
+  const contactForm = document.getElementById("contact-form");
+
+  // Show modal with animation
+  contactTrigger.addEventListener("click", () => {
+    contactModal.style.display = "block";
+    setTimeout(() => {
+      contactModal.classList.add("show");
+    }, 10);
+  });
+
+  // Hide modal on close button click
+  closeContact.addEventListener("click", () => {
+    contactModal.classList.remove("show");
+    setTimeout(() => {
+      contactModal.style.display = "none";
+    }, 400);
+  });
+
+  // Hide modal if clicking outside the modal content
+  window.addEventListener("click", (e) => {
+    if (e.target === contactModal) {
+      contactModal.classList.remove("show");
+      setTimeout(() => {
+        contactModal.style.display = "none";
+      }, 400);
+    }
+  });
+
+  // Send form data with EmailJS
+  if (contactForm) {
+    contactForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      // Optional: Disable the button and show loading state
+      const sendBtn = document.getElementById('send-btn');
+      sendBtn.disabled = true;
+      sendBtn.innerHTML = "Sending...";
+
+      emailjs.sendForm("service_6l0xw1u", "template_y99ahmr", this)
+        .then(() => {
+          alert("Message sent successfully!");
+          contactModal.classList.remove("show");
+          setTimeout(() => {
+            contactModal.style.display = "none";
+          }, 400);
+          contactForm.reset();
+        })
+        .catch((error) => {
+          alert("Failed to send message: " + JSON.stringify(error));
+        })
+        .finally(() => {
+          sendBtn.disabled = false;
+          sendBtn.innerHTML = "Send Message <span style='margin-left: 8px;'>📨</span>";
+        });
+    });
+  }
+</script>
+  
+  <!-- About me.html -->
+  <script>
+    document.getElementById('about-button').addEventListener('click', () => {
+      
+      window.location.href = 'about.html';
+});
+  </script>
+
+   <!-- experiences.html -->
+   <script>
+    document.getElementById('experiences-button').addEventListener('click', () => {
+     
+      window.location.href = 'experiences.html';
+});
+  </script>
+
+    <!-- Main Content -->
+    <div id="app" style="display: none;"></div>
+    <canvas class="webgl"></canvas>
+    
+<!-- Tooltip element  -->
+<div id="landmarkTooltip">Landmark Nearby</div>
+
+    <script type="module" src="/src/main.js"></script>
+    <script>
+      const startButton = document.getElementById('start-button');
+      const introMenu = document.getElementById('intro-menu');
+      const warning = document.getElementById('experience-warning');
+    
+      // Handle click to enter experience
+      startButton.addEventListener('click', () => {
+        setTimeout(() => {
+          introMenu.style.display = 'none';
+          document.getElementById('app').style.display = 'block';
+        }, 1000);
+      });
+    
+      // Handle hover to show/hide warning
+      startButton.addEventListener('mouseenter', () => {
+        warning.style.display = 'block';
+      });
+    
+      startButton.addEventListener('mouseleave', () => {
+        warning.style.display = 'none';
+      });
+    </script>
+
+
+<!-- Tutorial Modal -->
+<div id="tutorialModal" class="modal">
+  <div class="modal-content">
+    <span id="closeTutorial" class="close-button">&times;</span>
+    <h2>Welcome!</h2>
+    <p>Use the keys below to drive:</p>
+<img src="/images/wasd.jpg" alt="WASD keys" style="max-width: 200px; margin-top: 8px;">
+    <p>Drive the car around and interact with objects like the TV by <strong>clicking</strong> on them.</p>
+    <br>
+    <p>Enjoy exploring the scene to find out more information about my projects/experiences!</p>
+  </div>
+</div>
+
+
+<!-- Robo Modal -->
+<div id="roboModal" class="text-modal">
+  <div class="text-modal-content">
+    <span class="text-close-button">&times;</span>
+    <div class="text-description">
+      <h1 class="project-title">Computer Vision Team Lead</h1>
+      <div class="project-title-row">
+        <h2 class="project-subtitle">Queen’s Knights Robotics Team</h2>
+        <h2 class="project-dates">September 2024 – Present</h2>
+      </div>
+      <ul>
+        <li>Led the design and implementation of computer vision pipelines for object detection, target tracking, and environmental analysis using machine learning frameworks like PyTorch and TensorFlow.</li>
+        <li>Developed and trained deep learning models on custom datasets, optimizing performance for real-time inference on NVIDIA Jetson embedded systems.</li>
+        <li>Managed a multidisciplinary team, overseeing code reviews, task delegation, and mentoring members to ensure high software quality and streamlined development workflows.</li>
+      </ul>
+      <a href="https://www.qkrt.ca" target="_blank" class="banner-link">Visit QKRT Website →</a>
+    </div>
+  </div>
+</div>
+
+
+  </body>
+</html>
