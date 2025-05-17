@@ -3,7 +3,7 @@
 This is the source code and deployment repository for my personal interactive 3D website built using Three.js and Vite.
 
 🌐 **Live Website**:  
-[https://adrianslabij.github.io/adrianslabij.com/](https://adrianslabij.github.io/adrianslabij.com/)
+[https://adrianslabij.com](https://adrianslabij.com)
 
 ## 🛠 Tech Stack
 
@@ -13,4 +13,4 @@ This is the source code and deployment repository for my personal interactive 3D
 
 ## 🚀 Deployment
 
-The site is built with `vite build` and the contents of the `/dist` folder are hosted using [GitHub Pages](https://pages.github.com/).
+The site is built with `vite build`, and the contents of the `/dist` folder are deployed to a static web host.
