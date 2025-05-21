@@ -20,7 +20,11 @@
         <div class="project-card" id="AU">
           <div class="project-header">
             <h2>Software Developer</h2>
-            <img src="/images/athletesunited.png" alt="AU" class="project-image" />
+            <img
+              src="/images/athletesunited.png"
+              alt="AU"
+              class="project-image"
+            />
           </div>
           <h3>Athletes United</h3>
           <br />
@@ -35,7 +39,11 @@
         <div class="project-card" id="squash-project">
           <div class="project-header">
             <h2>Squash Analytics</h2>
-            <img src="/images/Squash.jpg" alt="Squash Analytics" class="project-image" />
+            <img
+              src="/images/Squash.jpg"
+              alt="Squash Analytics"
+              class="project-image"
+            />
           </div>
           <h3>Computer Vision Capstone Project</h3>
           <br />
@@ -54,7 +62,8 @@
           <h3>Queen's Knights Robotics Team</h3>
           <br />
           <p>
-            Led a team to build a machine learning-powered object detection and tracking system for autonomous targeting in robotics competitions.
+            Led a team to build a machine learning-powered object detection and
+            tracking system for autonomous targeting in robotics competitions.
           </p>
         </div>
 
@@ -75,15 +84,15 @@
     </div>
 
     <script>
-      const textModal = document.getElementById('textModal');
-      const textCloseBtn = document.querySelector('.text-close-button');
-      const modalBody = document.getElementById('textModalBody');
+      const textModal = document.getElementById("textModal");
+      const textCloseBtn = document.querySelector(".text-close-button");
+      const modalBody = document.getElementById("textModalBody");
 
-      const auCard = document.getElementById('AU');
-      const qkrtCard = document.getElementById('qkrt');
-      const squashCard = document.getElementById('squash-project');
+      const auCard = document.getElementById("AU");
+      const qkrtCard = document.getElementById("qkrt");
+      const squashCard = document.getElementById("squash-project");
 
-      auCard.addEventListener('click', () => {
+      auCard.addEventListener("click", () => {
         modalBody.innerHTML = `
           <h1 class="project-title">Software Developer</h1>
           <div class="project-title-row">
@@ -106,11 +115,11 @@
             </div>
           </div>
         `;
-        textModal.style.display = 'block';
+        textModal.style.display = "block";
         setupSlideshow();
       });
 
-      squashCard.addEventListener('click', () => {
+      squashCard.addEventListener("click", () => {
         modalBody.innerHTML = `
           <h1 class="project-title">Squash Analytics</h1>
           <div class="project-title-row">
@@ -132,11 +141,11 @@
             </div>
           </div>
         `;
-        textModal.style.display = 'block';
+        textModal.style.display = "block";
         setupSlideshow();
       });
 
-      qkrtCard.addEventListener('click', () => {
+      qkrtCard.addEventListener("click", () => {
         modalBody.innerHTML = `
           <h1 class="project-title">Computer Vision Team Lead</h1>
           <div class="project-title-row">
@@ -150,37 +159,55 @@
           </ul>
           <a href="https://www.qkrt.ca" target="_blank" class="banner-link">Visit QKRT Website →</a>
         `;
-        textModal.style.display = 'block';
+        textModal.style.display = "block";
       });
 
-      textCloseBtn.addEventListener('click', () => {
-        textModal.style.display = 'none';
+      textCloseBtn.addEventListener("click", () => {
+        textModal.style.display = "none";
       });
 
-      window.addEventListener('click', (e) => {
+      window.addEventListener("click", (e) => {
         if (e.target === textModal) {
-          textModal.style.display = 'none';
+          textModal.style.display = "none";
+        }
+      });
+
+      function openModal() {
+        textModal.style.display = "block";
+        document.body.classList.add("modal-open");
+      }
+
+      function closeModal() {
+        textModal.style.display = "none";
+        document.body.classList.remove("modal-open");
+      }
+
+      // Modify your modal toggle code accordingly:
+      textCloseBtn.addEventListener("click", closeModal);
+      window.addEventListener("click", (e) => {
+        if (e.target === textModal) {
+          closeModal();
         }
       });
 
       function setupSlideshow() {
         let slideIndex = 0;
-        const slides = document.querySelectorAll('.slide-image');
-        const prevButton = document.querySelector('.prev-slide');
-        const nextButton = document.querySelector('.next-slide');
+        const slides = document.querySelectorAll(".slide-image");
+        const prevButton = document.querySelector(".prev-slide");
+        const nextButton = document.querySelector(".next-slide");
 
         function showSlide(index) {
           slides.forEach((slide, i) => {
-            slide.style.display = (i === index) ? 'block' : 'none';
+            slide.style.display = i === index ? "block" : "none";
           });
         }
 
-        prevButton.addEventListener('click', () => {
+        prevButton.addEventListener("click", () => {
           slideIndex = (slideIndex - 1 + slides.length) % slides.length;
           showSlide(slideIndex);
         });
 
-        nextButton.addEventListener('click', () => {
+        nextButton.addEventListener("click", () => {
           slideIndex = (slideIndex + 1) % slides.length;
           showSlide(slideIndex);
         });
