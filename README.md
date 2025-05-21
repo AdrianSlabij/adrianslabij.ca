@@ -1,9 +1,9 @@
-# AdrianSlabij.com
+# AdrianSlabij.ca
 
 This is the source code and deployment repository for my personal interactive 3D website built using Three.js and Vite.
 
 🌐 **Live Website**:  
-[https://adrianslabij.com](https://adrianslabij.com)
+[https://adrianslabij.com](https://adrianslabij.ca)
 
 ## 🛠 Tech Stack
 
