@@ -207,6 +207,7 @@ body::before {
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
+   margin-bottom: 16px;
 }
 
 .project-title {
@@ -287,21 +288,36 @@ body::before {
     padding: 16px;
     margin-bottom: 16px;
     font-size: 0.95rem;
+    text-align: center; /* Center all content in card */
+  }
+
+  .project-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
   }
 
   .project-header h2 {
     font-size: 1.5rem;
+    text-align: center;
   }
 
   .project-card h3 {
     font-size: 1.1rem;
+    text-align: center;
+  }
+
+  .project-card p {
+    font-size: 0.95rem;
+    text-align: center;
   }
 
   .project-image {
-    width: 48px;
-    height: 48px;
-    top: 8px;
-    right: 8px;
+    position: static; /* remove absolute positioning */
+    margin-top: 10px;
+    width: 64px;
+    height: 64px;
   }
 
   .title-glow {
