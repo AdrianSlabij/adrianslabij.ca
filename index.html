@@ -20,9 +20,10 @@
         <p class="glitch-text" id="contact" data-text="Option 3: Contact">Contact Me</p>
         <p class="glitch-text clickable-option" id="start-button" data-text="Option 4: Enter">Enter Experience</p>
       </div>
-      <h2 id="experience-warning" class="warning-text">⚠️WARNING: The experience is best viewed on a computer⚠️</h2>
-    </div>
-  
+      
+      <h2 id="experience-warning">⚠️WARNING: The experience is best viewed on a computer⚠️</h2>
+    
+  </div>
  
     
 
@@ -161,30 +162,33 @@
         }, 1000);
       });
     
-      // Handle hover to show/hide warning
-      startButton.addEventListener('mouseenter', () => {
-        warning.style.display = 'block';
-      });
-    
-      startButton.addEventListener('mouseleave', () => {
-        warning.style.display = 'none';
-      });
+      const isTouchDevice = matchMedia("(hover: none) and (pointer: coarse)").matches;
+
+if (!isTouchDevice) {
+  startButton.addEventListener('mouseenter', () => {
+    warning.style.display = 'block';
+  });
+
+  startButton.addEventListener('mouseleave', () => {
+    warning.style.display = 'none';
+  });
+}
     </script>
 
 
 <!-- Tutorial Modal -->
 <div id="tutorialModal" class="modal">
   <div class="modal-content">
-    <span id="closeTutorial" class="close-button">&times;</span>
     <h2>Welcome!</h2>
     <p>Use the keys below to drive:</p>
-<img src="/images/wasd.jpg" alt="WASD keys" style="max-width: 200px; margin-top: 8px;">
+    <img src="/images/wasd.jpg" alt="WASD keys" style="max-width: 200px; margin-top: 8px;">
     <p>Drive the car around and interact with objects like the TV by <strong>clicking</strong> on them.</p>
     <br>
     <p>Enjoy exploring the scene to find out more information about my projects/experiences!</p>
+    
+    <button id="closeTutorial" class="drive-button">Let's Drive!</button>
   </div>
 </div>
-
 
 <!-- Robo Modal -->
 <div id="roboModal" class="text-modal">
